@@ -1,0 +1,755 @@
+/* БАЗОВІ СТИЛІ */
+:root {
+    font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    color: #213547;
+    background-color: #ffffff;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f8fafc;
+    color: #213547;
+}
+
+a {
+    font-weight: 500;
+    color: #6366f1;
+    text-decoration: none;
+}
+a:hover {
+    color: #4338ca;
+}
+
+h1 {
+    font-size: 2.5em;
+    line-height: 1.1;
+    margin: 0.5em 0 0.8em;
+}
+
+/* === ГЛОБАЛЬНІ ЕЛЕМЕНТИ === */
+.page-container {
+    padding: 30px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.text-center {
+    text-align: center;
+}
+
+/* === КНОПКИ === */
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    padding: 0.75rem 1.25rem;
+    font-size: 1rem;
+    transition: all 0.2s ease-in-out;
+    border: none;
+    cursor: pointer;
+}
+
+/* Основна кнопка */
+.btn-primary {
+    background-color: #6366f1;
+    color: white;
+    box-shadow: 0 3px 8px rgba(99, 102, 241, 0.25);
+}
+.btn-primary:hover {
+    background-color: #4f46e5;
+    transform: translateY(-2px);
+}
+
+/* Вторинна кнопка */
+.btn-secondary {
+    background-color: #6b7280;
+    color: white;
+    margin-bottom: 20px;
+}
+.btn-secondary:hover {
+    background-color: #4b5563;
+}
+
+/* Редагування */
+.btn-edit {
+    background-color: #fbbf24;
+    color: #1f2937;
+}
+.btn-edit:hover {
+    background-color: #f59e0b;
+}
+
+/* Видалення */
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+}
+.btn-delete:hover {
+    background-color: #dc2626;
+}
+
+/* Повна ширина */
+.btn-full {
+    width: 100%;
+    margin-top: 0.5rem;
+    padding: 0.9rem 1rem;
+}
+
+/* === ІКОНИ === */
+.icon-main {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-right: 0.5rem;
+    color: #6366f1;
+}
+.icon-sm-left {
+    width: 1rem;
+    height: 1rem;
+}
+
+/* === ФОРМИ === */
+.form-input,
+.form-textarea,
+.form-select {
+    padding: 10px;
+    border: 1px solid #d1d5db;
+    border-radius: 0.5rem;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.03);
+    font-size: 1rem;
+    transition: all 0.15s ease;
+    outline: none;
+}
+.form-input:focus,
+.form-textarea:focus,
+.form-select:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+.form-textarea {
+    resize: vertical;
+}
+.form-actions {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 0.75rem;
+}
+
+/* === ХЕДЕР СТОРІНКИ === */
+.page-header {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+.page-header h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #4338ca;
+    letter-spacing: -0.025em;
+    margin-bottom: 0.5rem;
+}
+.page-header .subtitle {
+    color: #64748b;
+    margin-top: 0.5rem;
+}
+
+/* === КАРТКИ / ФОРМИ / СЕКЦІЇ === */
+.add-course-block {
+    max-width: 48rem;
+    margin: 2.5rem auto;
+    padding: 2rem 2.5rem;
+    background-color: #fff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+    0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    border-radius: 0.75rem;
+    border-top: 4px solid #6366f1;
+    animation: fadeIn 0.4s ease;
+}
+.add-course-title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin-bottom: 1.5rem;
+    color: #1f2937;
+    display: flex;
+    align-items: center;
+}
+.add-course-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    padding: 0;
+}
+
+/* === КАРТКИ КУРСІВ === */
+.courses-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 20px;
+    margin: 0 auto;
+}
+.course-card {
+    border: 1px solid #e0e0e0;
+    border-radius: 10px;
+    padding: 20px;
+    background-color: white;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.08);
+    transition: all 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.course-card:hover {
+    box-shadow: 0 12px 20px rgba(99, 102, 241, 0.2);
+    transform: translateY(-3px);
+}
+.course-card-title {
+    color: #1e40af;
+    font-size: 1.25rem;
+    font-weight: bold;
+    margin-bottom: 0.75rem;
+}
+.course-card-description {
+    color: #666;
+    font-size: 0.9rem;
+    min-height: 40px;
+}
+.course-card-meta {
+    font-size: 0.85rem;
+    color: #475569;
+    margin-top: 0.75rem;
+}
+.course-category-tag {
+    background-color: #eef2ff;
+    color: #4338ca;
+    padding: 0.25rem 0.75rem;
+    font-size: 0.8rem;
+    font-weight: 600;
+    border-radius: 0.5rem;
+    margin-bottom: 0.5rem;
+    display: inline-block;
+}
+
+/* === ДІЇ НА КАРТКАХ === */
+.course-actions {
+    display: flex;
+    justify-content: center;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #f3f4f6;
+    margin-top: 1rem;
+}
+.btn-edit,
+.btn-delete {
+    flex: 0 0 auto;
+    min-width: 120px;
+    font-size: 0.9rem;
+    padding: 0.6rem 1rem;
+    border-radius: 0.5rem;
+    text-align: center;
+}
+.btn-edit svg,
+.btn-delete svg {
+    margin-right: 0.4rem;
+}
+
+/* === ПОВІДОМЛЕННЯ === */
+.page-message {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f9fafb;
+    color: #374151;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    margin: 2rem auto;
+    max-width: 600px;
+}
+.page-message.error-message {
+    color: #dc2626;
+    background-color: #fef2f2;
+}
+.error-message-small {
+    color: #b91c1c;
+    text-align: center;
+    margin-top: 0.5rem;
+}
+
+/* === ДОДАТКОВІ СЕКЦІЇ === */
+.section-title {
+    font-size: 1.75rem;
+    font-weight: 700;
+    color: #4338ca;
+    margin-top: 2.5rem;
+    margin-bottom: 1.25rem;
+    text-align: center;
+}
+.loading-message {
+    color: #4f46e5;
+    font-weight: 500;
+}
+.no-courses-message {
+    text-align: center;
+    padding: 2rem;
+    background-color: #f3f4f6;
+    border-radius: 0.75rem;
+    font-size: 1.125rem;
+    color: #6b7280;
+}
+
+/* === АДАПТИВНІСТЬ === */
+@media (max-width: 768px) {
+    .btn {
+        padding: 0.6rem 1rem;
+        font-size: 0.9rem;
+    }
+    .page-container {
+        padding: 1rem;
+    }
+    .add-course-block {
+        margin: 1.5rem 1rem;
+        padding: 1.5rem;
+    }
+    .courses-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* === АНІМАЦІЇ === */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* === Пошук курсів === */
+.search-bar {
+    position: relative;
+    max-width: 500px;
+    margin: 0 auto 2rem auto;
+    display: flex;
+    align-items: center;
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.search-bar:focus-within {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.25);
+}
+
+.search-icon {
+    width: 1.4rem;
+    height: 1.4rem;
+    color: #9ca3af;
+    margin-left: 1rem;
+    flex-shrink: 0;
+}
+
+.search-input {
+    flex: 1;
+    border: none;
+    outline: none;
+    background: none;
+    font-size: 1rem;
+    padding: 0.9rem 1rem;
+    color: #111827;
+}
+
+.search-input::placeholder {
+    color: #9ca3af;
+}
+
+.search-input:focus {
+    outline: none;
+}
+
+@media (max-width: 640px) {
+    .search-bar {
+        width: 100%;
+        margin-bottom: 1.5rem;
+    }
+    .search-input {
+        font-size: 0.95rem;
+        padding: 0.75rem 0.8rem;
+    }
+}
+
+.course-detail .course-description {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: #374151;
+    margin-bottom: 1rem;
+}
+
+.course-detail .course-meta {
+    color: #6b7280;
+    font-size: 0.95rem;
+}
+
+/* === МОДУЛІ === */
+.modules-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.module-card {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+.module-card:hover {
+    background-color: #f3f4f6;
+}
+.module-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+.module-header h3 {
+    color: #1f2937;
+    font-size: 1.1rem;
+    margin: 0;
+}
+.module-duration {
+    font-size: 0.9rem;
+    color: #6366f1;
+    font-weight: 600;
+}
+.module-content {
+    font-size: 0.95rem;
+    color: #4b5563;
+    line-height: 1.4;
+}
+
+/* === ВІДГУКИ === */
+.reviews-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.review-card {
+    background-color: #ffffff;
+    border: 1px solid #e5e7eb;
+    border-radius: 0.75rem;
+    padding: 1.25rem;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.05);
+    transition: all 0.2s ease;
+}
+.review-card:hover {
+    box-shadow: 0 4px 10px rgba(99, 102, 241, 0.15);
+}
+
+.review-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 0.5rem;
+}
+
+.review-header strong {
+    color: #1f2937;
+    font-size: 1rem;
+}
+
+.review-rating {
+    color: #fbbf24;
+    font-weight: bold;
+}
+
+.review-text {
+    color: #374151;
+    font-size: 0.95rem;
+    margin-bottom: 0.5rem;
+}
+
+.review-date {
+    color: #6b7280;
+    font-size: 0.85rem;
+}
+
+
+/* Форма залишення відгуку */
+.review-form {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    margin-bottom: 2rem;
+    background-color: #f9fafb;
+    padding: 1.25rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+}
+
+.review-form label {
+    font-weight: 600;
+    color: #374151;
+}
+
+.not-logged-message {
+    color: #6b7280;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+.not-logged-message a {
+    color: #6366f1;
+    font-weight: 600;
+    text-decoration: underline;
+}
+.not-logged-message a:hover {
+    color: #4f46e5;
+}
+
+.review-actions {
+    display: flex;
+    gap: 0.5rem;
+    margin-top: 0.75rem;
+}
+
+.edit-review-block {
+    background-color: #f9fafb;
+    border: 1px solid #e5e7eb;
+    padding: 1rem;
+    border-radius: 0.5rem;
+    margin-top: 0.5rem;
+}
+
+.btn-edit {
+    background-color: #fbbf24;
+    color: #1f2937;
+}
+.btn-edit:hover {
+    background-color: #f59e0b;
+}
+.btn-delete {
+    background-color: #ef4444;
+    color: white;
+}
+.btn-delete:hover {
+    background-color: #dc2626;
+}
+
+.success-message {
+    color: #10b981;
+    font-weight: 600;
+    margin-top: 0.75rem;
+    text-align: center;
+}
+
+.top-courses-block {
+    margin-bottom: 2rem;
+    background: rgba(99, 102, 241, 0.15);
+    border-radius: 16px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+}
+
+.top-courses-block h2 {
+    text-align: center;
+    color: #1e293b;
+    margin-bottom: 1rem;
+}
+
+.top-courses-section {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 1rem;
+}
+
+.top-category h3 {
+    text-align: center;
+    margin-bottom: 0.5rem;
+    color: #334155;
+}
+
+.top-courses-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.icon {
+    width: 20px;
+    height: 20px;
+    margin-right: 6px;
+    vertical-align: middle;
+    color: #6366f1;
+}
+
+.top-category h3,
+.search-title {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: #1e293b;
+}
+
+.search-title {
+    margin-top: 1.5rem;
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+
+.no-courses-message {
+    text-align: center;
+    color: #64748b;
+    font-size: 1rem;
+    margin-top: 1rem;
+}
+
+.course-card-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 0.75rem;
+    color: #475569;
+    font-size: 0.95rem;
+}
+
+.icon.meta-icon {
+    width: 18px;
+    height: 18px;
+    margin-right: 4px;
+    color: #6366f1;
+    vertical-align: middle;
+}
+
+.course-card-rating,
+.course-card-subscribers {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.course-card .favorite-icon {
+    position: absolute;
+    margin-top: 9px;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.course-card .favorite-icon:hover {
+    transform: scale(1.15);
+}
+
+/* Кнопка показу фільтрів */
+.filter-toggle-btn {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #4338ca;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    padding: 0.6rem 1rem;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.25s ease-in-out;
+}
+
+.filter-toggle-btn:hover {
+    background: #3730a3;
+    transform: translateY(-1px);
+}
+
+.filter-toggle-btn.active {
+    background: #6366f1;
+    box-shadow: 0 0 10px rgba(99, 102, 241, 0.4);
+}
+
+/* === Пагінація === */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 0.4rem;
+    margin-top: 2rem;
+    flex-wrap: wrap;
+}
+
+.pagination-btn {
+    background: #f3f4f6;
+    color: #1f2937;
+    border: none;
+    border-radius: 8px;
+    padding: 0.4rem 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease-in-out;
+}
+
+.pagination-btn:hover:not(:disabled) {
+    background: #e0e7ff;
+    color: #4338ca;
+}
+
+.pagination-btn.active {
+    background: #4338ca;
+    color: white;
+    font-weight: 600;
+}
+
+.pagination-btn:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+.download-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.7rem 1.25rem;
+    font-size: 1rem;
+    border-radius: 8px;
+    font-weight: 500;
+    border: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+}
+
+.download-btn .icon-left {
+    width: 20px;
+    height: 20px;
+}
+
+.download-btn.pdf {
+    background-color: #4f46e5;
+    color: white;
+}
+
+.download-btn.pdf:hover {
+    background-color: #4338ca;
+    transform: translateY(-2px);
+}
+
+.download-btn.csv {
+    background-color: #e5e7eb;
+    color: #1f2937;
+}
+
+.download-btn.csv:hover {
+    background-color: #d1d5db;
+    transform: translateY(-2px);
+}
